@@ -1,6 +1,5 @@
 
 import numpy as np
-from nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 import os
 import torch
 from PIL import Image
@@ -119,6 +118,12 @@ class FastVLM7BNode:
         pil_img = tensor_to_pil(image, 0)
         response = run_fastvlm7b(pil_img, instruction, max_new_tokens)
         return (response,)
+
+# Use this pack's OWN mappings — importing/mutating ComfyUI's global
+# nodes.NODE_CLASS_MAPPINGS leaks this pack's python_module attribution onto
+# every other already-loaded node (which mis-badges them all as FastVLM-7B).
+NODE_CLASS_MAPPINGS = {}
+NODE_DISPLAY_NAME_MAPPINGS = {}
 
 NODE_CLASS_MAPPINGS["FastVLM7BNode"] = FastVLM7BNode
 NODE_DISPLAY_NAME_MAPPINGS["FastVLM7BNode"] = "FastVLM 7B (Apple)"
